@@ -45,6 +45,8 @@ footer h3{margin-top:0}
 .legal{background:#222;color:#fff;font-size:11px;text-align:center;padding:10px}
 #cookie{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:16px 60px 16px 24px;font-size:12px}
 #cookie button{position:absolute;right:20px;top:14px;background:#fff;border:0;font-size:16px;cursor:pointer}
+.recs{margin-top:40px}.recs .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.recs .ph{height:240px;background:#f4f1ec;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:8px}
+#confirm{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:50}#confirm .dlg{background:#fff;padding:24px;width:380px;text-align:center}
 </style></head>
 <body>
 <div class="util"><span>🇺🇸 en | ☎ 800-555-0100</span><span>Get 15% Off* Full-Price Styles <a href="#">Sign Up</a></span><span>👤</span></div>
@@ -79,7 +81,7 @@ footer h3{margin-top:0}
 </section>
 <section id="empty">
 <div class="cols">
-<div class="left"><p><b id="empty-msg"></b></p>
+<div class="left"><h2 id="empty-head">Shopping Cart (0)</h2><p><b id="empty-msg"></b></p>
 <p>Please Sign In if you are trying to retrieve a basket created in the past.</p>
 <a class="btn" href="#">Sign In</a> <a class="btn light" href="#">Continue Shopping</a></div>
 <div class="right"><div class="box"><b>Need Help?</b><span style="float:right">⌄</span></div></div>
@@ -87,6 +89,8 @@ footer h3{margin-top:0}
 <h2 style="margin-top:40px">Shop by Category</h2>
 <div class="cat"><div><div class="ph">⌚</div>Men's Watches</div><div><div class="ph">⌚</div>Women's Watches</div><div><div class="ph">👜</div>Handbags</div><div><div class="ph">👛</div>Men's Wallets</div><div><div class="ph">📿</div>Women's Jewelry</div><div><div class="ph">✨</div>New Arrivals</div></div>
 </section>
+<section class="recs"><h2>You May Also Like</h2><div class="grid" id="recs"></div></section>
+<section class="recs"><h2>Recently Viewed</h2><div class="grid" id="recs2"></div></section>
 </main>
 <footer>
 <div><h3 style="font-size:26px">Enjoy 15% OFF*</h3>full-price styles when you sign up for emails.<br><br><input placeholder="Enter Email to sign up for email updates"> <a class="btn" href="#">Join</a></div>
@@ -96,9 +100,12 @@ footer h3{margin-top:0}
 </footer>
 <div class="legal">©2026 Timepiece Demo Store · Privacy Policy · Terms of Use · Accessibility Statement</div>
 <div id="cookie">By visiting our website, you agree to the use of first and third-party tracking technologies, such as cookies, to improve site functionality and personalize content. <a href="#" style="color:#fff">Privacy Policy</a><button aria-label="Close" onclick="this.parentNode.remove()">✕</button></div>
+<div id="confirm"><div class="dlg"><p><b>Remove Item</b></p><p>Are you sure you want to remove this item from your bag?</p><button class="btn" id="confirm-yes" onclick="confirmYes()">Yes</button> <button class="btn light" id="confirm-no" onclick="closeConfirm()">No</button></div></div>
 <script>
-// ponytail: EMPTY_TEXT is the one value changed between recording and replay (PLCAAA-708 live test).
-const EMPTY_TEXT = "Your Shopping Cart Is Empty";
+// ponytail: MODE is the one value changed between recording and replay (PLCAAA-708 live test).
+// RECORD = cart as the customer recorded it; REPLAY = cart as it looked when their replay failed.
+const MODE = "RECORD";
+const EMPTY_TEXT = MODE === "RECORD" ? "Your Shopping Cart Is Empty" : "Your Shopping Bag is currently empty.";
 const PRODUCTS = [["Gold-Tone Stainless Steel Pendant Necklace","Gold",65,"📿"],["Signet Ring Gold-Tone Stainless Steel","Gold",150,"💍"],["Watch Ring 21mm Two-Hand Gold-Tone Stainless Steel","Gold",150,"⌚"]];
 const KEY = "bag_v2";
 if (localStorage.getItem(KEY) === null) localStorage.setItem(KEY, "[0,1,2]"); // ponytail: bag starts with 3 items like the customer's; reset with ?reset
@@ -110,11 +117,20 @@ function render(){
   document.getElementById("count").textContent = c.length;
   document.getElementById("count2").textContent = c.length;
   document.getElementById("subtotal").textContent = document.getElementById("total").textContent = "$" + sum.toFixed(2);
-  document.getElementById("items").innerHTML = c.map((i,k)=>{const p=PRODUCTS[i]; return `<div class="item"><div><div class="img">${p[3]}</div><div class="qty"><button class="trash" id="remove-${k}" aria-label="Remove ${p[0]}" onclick="removeItem(${k})">🗑</button><span>1</span><span>+</span></div></div><div><b>${p[0]}</b><div class="meta">${p[1]}</div><b>$${p[2]}.00</b></div></div>`;}).join("");
+  document.getElementById("items").innerHTML = c.map((i,k)=>{const p=PRODUCTS[i]; return `<div class="item"><div><div class="img">${p[3]}</div><div class="qty"><button class="trash" id="remove-${k}" aria-label="Remove ${p[0]}" onclick="askRemove(${k})">🗑</button><span>1</span><span>+</span></div></div><div><b>${p[0]}</b><div class="meta">${p[1]}</div><b>$${p[2]}.00</b></div></div>`;}).join("");
   document.getElementById("full").style.display = c.length ? "" : "none";
   document.getElementById("empty").style.display = c.length ? "none" : "block";
   document.getElementById("empty-msg").textContent = EMPTY_TEXT;
+  document.getElementById("empty-head").style.display = MODE === "RECORD" ? "" : "none";
+  const rec=[["Neutra Chronograph Watch",159,"⌚"],["Bifold RFID Wallet",55,"👛"],["Crossbody Leather Bag",198,"👜"],["Heritage Automatic Watch",229,"⌚"],["Charm Bracelet",48,"📿"],["Minimalist Slim Watch",139,"⌚"],["Card Case",35,"💳"],["Tote Bag",178,"👜"]];
+  const card=r=>`<div><div class="ph">${r[2]}</div><b>${r[0]}</b><br>$${r[1]}.00<br><button class="btn light" style="margin-top:6px">Add to Bag</button></div>`;
+  document.getElementById("recs").innerHTML=rec.slice(0,4).map(card).join("");
+  document.getElementById("recs2").innerHTML=rec.slice(4).map(card).join("");
 }
+let pending=null;
+function askRemove(k){ pending=k; document.getElementById("confirm").style.display="flex"; }
+function closeConfirm(){ document.getElementById("confirm").style.display="none"; pending=null; }
+function confirmYes(){ const k=pending; closeConfirm(); if(k!==null) removeItem(k); }
 function removeItem(k){ const c = load(); c.splice(k,1); save(c); render(); }
 render();
 </script>
