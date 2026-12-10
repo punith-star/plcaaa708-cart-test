@@ -1,80 +1,121 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Demo Watch Shop</title>
+<html lang="en"><head><meta charset="utf-8"><title>Shopping Bag | Timepiece</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{font-family:Helvetica,Arial,sans-serif;margin:0;background:#fff;color:#222}
-.promo{background:#f2efe9;text-align:center;font-size:13px;padding:8px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;border-bottom:1px solid #e5e5e5}
-.logo{font-size:26px;letter-spacing:6px;font-weight:bold;color:#222;text-decoration:none}
-nav a{margin:0 14px;color:#222;text-decoration:none;font-size:14px;text-transform:uppercase}
-#minicart{position:relative;cursor:pointer;font-size:24px;text-decoration:none;color:#222}
-#minicart .badge{position:absolute;top:-6px;right:-10px;background:#222;color:#fff;border-radius:50%;font-size:11px;padding:2px 6px}
-main{max-width:1100px;margin:30px auto;padding:0 20px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{text-align:center}
-.card .img{height:220px;background:#f4f4f4;display:flex;align-items:center;justify-content:center;font-size:64px}
-.btn{background:#222;color:#fff;border:0;padding:12px 22px;cursor:pointer;text-transform:uppercase;font-size:13px;letter-spacing:1px}
-.bag{display:flex;gap:40px}
-.lines{flex:2}
-.summary{flex:1;background:#f7f7f7;padding:20px;align-self:flex-start}
-.line{display:flex;gap:16px;border-bottom:1px solid #e5e5e5;padding:18px 0}
-.line .img{width:100px;height:100px;background:#f4f4f4;display:flex;align-items:center;justify-content:center;font-size:36px}
-.line .info{flex:1}
-.remove{background:none;border:0;color:#222;text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
-.empty-banner{border:1px solid #e5e5e5;background:#fafafa;padding:24px;text-align:center;font-size:18px;margin-bottom:24px}
-.row{display:flex;justify-content:space-between;margin:10px 0}
+*{box-sizing:border-box}
+body{font-family:Helvetica,Arial,sans-serif;margin:0;color:#222;font-size:14px}
+a{color:#222}
+.util{background:#0d2b4e;color:#fff;font-size:12px;display:flex;justify-content:space-between;padding:7px 16px}
+.util a{color:#fff}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 16px;border-bottom:1px solid #eee}
+header nav a{margin-right:22px;text-decoration:none;font-size:13px}
+.logo{justify-self:center;background:#1d3b63;color:#f5c542;border-radius:50%;padding:10px 22px;font-weight:bold;letter-spacing:2px;text-decoration:none}
+.hright{justify-self:end;display:flex;gap:18px;align-items:center}
+.hright input{border:0;background:#f3f3f3;border-radius:16px;padding:7px 14px;width:160px}
+#minicart{position:relative;text-decoration:none;font-size:20px}
+#minicart .badge{position:absolute;top:-6px;right:-10px;background:#c00;color:#fff;border-radius:50%;font-size:10px;padding:1px 5px}
+main{max-width:1060px;margin:30px auto;padding:0 16px}
+.cols{display:flex;gap:24px}
+.left{flex:2}.right{flex:1}
+.express{background:#f7f6f4;padding:16px;text-align:center;margin-bottom:22px}
+.express .pays{display:flex;gap:8px;margin:10px 0}
+.pay{flex:1;border:1px solid #222;border-radius:4px;padding:9px;font-weight:bold;cursor:pointer;background:#fff}
+.pay.apple{background:#000;color:#fff}
+.pay.paypal{width:100%;background:#ffc439;border-color:#ffc439;color:#003087;font-style:italic}
+h2{font-size:18px;margin:0 0 14px}
+.item{display:flex;gap:18px;padding:16px 0}
+.item .img{width:120px;height:150px;background:#f4f1ec;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.item .meta{color:#777;font-size:13px;margin:6px 0}
+.qty{display:flex;gap:16px;align-items:center;margin-top:10px}
+.trash{background:none;border:0;cursor:pointer;font-size:16px}
+.box{border:1px solid #ddd;border-radius:4px;padding:16px;margin-bottom:16px}
+.ship{border-color:#9ccc9c;background:#f4fbf4}
+.row{display:flex;justify-content:space-between;margin:8px 0}
+.btn{display:inline-block;background:#222;color:#fff;border:1px solid #222;padding:9px 18px;border-radius:4px;cursor:pointer;font-size:13px;text-decoration:none}
+.btn.light{background:#fff;color:#222}
+.cards span{display:inline-block;border:1px solid #ccc;border-radius:3px;font-size:10px;padding:2px 5px;margin:2px}
+.help{background:#f7f6f4;padding:14px;font-size:13px}
+.help li{margin:6px 0}
+#empty{display:none}
+.cat{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px}
+.cat div{text-align:center;font-size:12px}
+.cat .ph{height:110px;background:#3a2e28;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;border-radius:4px;margin-bottom:6px}
+footer{background:#f7f4ef;margin-top:40px;padding:30px 16px;display:flex;justify-content:center;gap:60px;font-size:13px}
+footer h3{margin-top:0}
+.legal{background:#222;color:#fff;font-size:11px;text-align:center;padding:10px}
+#cookie{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:16px 60px 16px 24px;font-size:12px}
+#cookie button{position:absolute;right:20px;top:14px;background:#fff;border:0;font-size:16px;cursor:pointer}
 </style></head>
 <body>
-<div class="promo">Free shipping on orders over $75</div>
+<div class="util"><span>🇺🇸 en | ☎ 800-555-0100</span><span>Get 15% Off* Full-Price Styles <a href="#">Sign Up</a></span><span>👤</span></div>
 <header>
-<a href="#" class="logo" id="home-link" onclick="show('shop');return false">TIMEPIECE</a>
-<nav><a href="#">Watches</a><a href="#">Jewelry</a><a href="#">Bags</a><a href="#">Sale</a></nav>
-<a href="#" id="minicart" aria-label="MiniCart" onclick="show('bag');return false">🛍<span class="badge" id="count">0</span></a>
+<nav><a href="#">Watches</a><a href="#">Bags &amp; Wallets</a><a href="#">Jewelry &amp; Accessories</a></nav>
+<a href="#" class="logo">TIMEPIECE</a>
+<div class="hright"><a href="#">Gift Guide</a><a href="#">Our Stories</a><input placeholder="Search"><a href="#" id="minicart" aria-label="MiniCart" onclick="return false">🛍<span class="badge" id="count">0</span></a></div>
 </header>
 <main>
-<section id="shop">
-<h1>Watches</h1>
-<div class="grid" id="products"></div>
-</section>
-<section id="bag" style="display:none">
-<div class="empty-banner" id="empty-msg" style="display:none"></div>
-<h1>Shopping Bag (<span id="count2">0</span>)</h1>
-<div class="bag">
-<div class="lines" id="items"></div>
-<div class="summary" id="summary">
-<h3>Order Summary</h3>
+<section id="full" class="cols">
+<div class="left">
+<div class="express">Buy now with express checkout
+<div class="pays"><button class="pay apple"> Pay</button><button class="pay">G Pay</button></div>
+<button class="pay paypal">PayPal</button></div>
+<h2>Shopping Cart (<span id="count2">0</span>)</h2>
+<div id="items"></div>
+<label><input type="checkbox"> Add a Gift Message</label>
+</div>
+<div class="right">
+<div class="box ship">✅ You qualify for <b style="color:#2e7d32">Free Standard Shipping!</b><hr>Order before 11:59 PM and get it by <b>Mon, Dec 14</b><br><a href="#">Update</a><hr>↩ <b>Free</b> 30-Day Return</div>
+<div class="box"><h3 style="margin-top:0">Order Summary</h3>
 <div class="row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
-<div class="row"><span>Shipping</span><span>Free</span></div>
-<div class="row"><strong>Estimated Total</strong><strong id="total">$0.00</strong></div>
-<button class="btn" style="width:100%">Checkout</button>
+<div class="row"><span>Shipping Cost</span><span>Free</span></div>
+<div class="row"><span>Estimated Tax</span><span>$0.00</span></div>
+<div class="row"><b>Estimated Total</b><b id="total">$0.00</b></div>
+<button class="btn" style="width:100%;margin-top:8px">Checkout</button></div>
+<div class="box">Promo Code <span style="float:right">⌄</span></div>
+<p><b>Safe &amp; Secure Checkout</b><br>256-bit encrypted payment processing.</p>
+<div class="cards"><span>VISA</span><span>AMEX</span><span>MC</span><span>DISCOVER</span><span>G Pay</span><span>Apple Pay</span><span>PayPal</span><span>Venmo</span><span>Klarna</span></div>
+<div class="help"><b>ⓘ Need Help?</b> <a href="#">Chat with Us</a><ul><li><a href="#">Learn more about our FREE returns</a></li><li><a href="#">Why isn't my promo code working?</a></li><li><a href="#">Why can't I place an order?</a></li></ul>Have a question? <a class="btn light" href="#">See More FAQs</a></div>
 </div>
+</section>
+<section id="empty">
+<div class="cols">
+<div class="left"><p><b id="empty-msg"></b></p>
+<p>Please Sign In if you are trying to retrieve a basket created in the past.</p>
+<a class="btn" href="#">Sign In</a> <a class="btn light" href="#">Continue Shopping</a></div>
+<div class="right"><div class="box"><b>Need Help?</b><span style="float:right">⌄</span></div></div>
 </div>
-<p><a href="#" onclick="show('shop');return false">Continue Shopping</a></p>
+<h2 style="margin-top:40px">Shop by Category</h2>
+<div class="cat"><div><div class="ph">⌚</div>Men's Watches</div><div><div class="ph">⌚</div>Women's Watches</div><div><div class="ph">👜</div>Handbags</div><div><div class="ph">👛</div>Men's Wallets</div><div><div class="ph">📿</div>Women's Jewelry</div><div><div class="ph">✨</div>New Arrivals</div></div>
 </section>
 </main>
+<footer>
+<div><h3 style="font-size:26px">Enjoy 15% OFF*</h3>full-price styles when you sign up for emails.<br><br><input placeholder="Enter Email to sign up for email updates"> <a class="btn" href="#">Join</a></div>
+<div><h3>About Us</h3>Blog<br>Careers<br>Foundation<br>Stores<br>Sitemap</div>
+<div><h3>Customer Care</h3>Order Status<br>Warranty &amp; Repairs<br>Returns &amp; Exchanges<br>Support &amp; FAQs</div>
+<div><h3>Social Media</h3>f · x · p · ig · yt</div>
+</footer>
+<div class="legal">©2026 Timepiece Demo Store · Privacy Policy · Terms of Use · Accessibility Statement</div>
+<div id="cookie">By visiting our website, you agree to the use of first and third-party tracking technologies, such as cookies, to improve site functionality and personalize content. <a href="#" style="color:#fff">Privacy Policy</a><button aria-label="Close" onclick="this.parentNode.remove()">✕</button></div>
 <script>
 // ponytail: EMPTY_TEXT is the one value changed between recording and replay (PLCAAA-708 live test).
 const EMPTY_TEXT = "Your Shopping Cart Is Empty";
-const PRODUCTS = [["Classic Steel Watch",129],["Leather Strap Watch",99],["Sport Chrono Watch",159]];
-const load = () => JSON.parse(localStorage.getItem("cart") || "[]");
-const save = c => localStorage.setItem("cart", JSON.stringify(c));
+const PRODUCTS = [["Gold-Tone Stainless Steel Pendant Necklace","Gold",65,"📿"],["Signet Ring Gold-Tone Stainless Steel","Gold",150,"💍"],["Watch Ring 21mm Two-Hand Gold-Tone Stainless Steel","Gold",150,"⌚"]];
+const KEY = "bag_v2";
+if (localStorage.getItem(KEY) === null) localStorage.setItem(KEY, "[0,1,2]"); // ponytail: bag starts with 3 items like the customer's; reset with ?reset
+if (location.search.includes("reset")) localStorage.setItem(KEY, "[0,1,2]");
+const load = () => JSON.parse(localStorage.getItem(KEY));
+const save = c => localStorage.setItem(KEY, JSON.stringify(c));
 function render(){
-  const c = load(), sum = c.reduce((s,i)=>s+PRODUCTS[i][1],0);
+  const c = load(), sum = c.reduce((s,i)=>s+PRODUCTS[i][2],0);
   document.getElementById("count").textContent = c.length;
   document.getElementById("count2").textContent = c.length;
   document.getElementById("subtotal").textContent = document.getElementById("total").textContent = "$" + sum.toFixed(2);
-  document.getElementById("products").innerHTML = PRODUCTS.map((p,i)=>
-    `<div class="card"><div class="img">⌚</div><h3>${p[0]}</h3><p>$${p[1]}.00</p><button class="btn" id="add-${i}" onclick="add(${i})">Add to Bag</button></div>`).join("");
-  document.getElementById("items").innerHTML = c.map((i,k)=>
-    `<div class="line"><div class="img">⌚</div><div class="info"><strong>${PRODUCTS[i][0]}</strong><p>Qty: 1</p><button class="remove" id="remove-${k}" onclick="removeItem(${k})">Remove</button></div><div>$${PRODUCTS[i][1]}.00</div></div>`).join("");
-  const e = document.getElementById("empty-msg");
-  e.style.display = c.length ? "none" : "block";
-  e.textContent = EMPTY_TEXT;
-  document.getElementById("summary").style.display = c.length ? "" : "none";
+  document.getElementById("items").innerHTML = c.map((i,k)=>{const p=PRODUCTS[i]; return `<div class="item"><div><div class="img">${p[3]}</div><div class="qty"><button class="trash" id="remove-${k}" aria-label="Remove ${p[0]}" onclick="removeItem(${k})">🗑</button><span>1</span><span>+</span></div></div><div><b>${p[0]}</b><div class="meta">${p[1]}</div><b>$${p[2]}.00</b></div></div>`;}).join("");
+  document.getElementById("full").style.display = c.length ? "" : "none";
+  document.getElementById("empty").style.display = c.length ? "none" : "block";
+  document.getElementById("empty-msg").textContent = EMPTY_TEXT;
 }
-function add(i){ const c = load(); c.push(i); save(c); render(); }
 function removeItem(k){ const c = load(); c.splice(k,1); save(c); render(); }
-function show(v){ document.getElementById("shop").style.display = v==="shop"?"":"none"; document.getElementById("bag").style.display = v==="bag"?"":"none"; window.scrollTo(0,0); }
 render();
 </script>
 </body></html>
